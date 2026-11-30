@@ -1770,6 +1770,8 @@ return {
 	['nimbusitems'] = {
 		['Template'] = {
 			['Arachnophobia Nimbus'] = 'Arachnophobia Nimbus/64708',
+			['Aura of the Belfry'] = 'Aura of the Belfry/47806',
+			['Aura of Jack'] = 'Aura of Jack/60498',			
 			['Butterfly Nimbus'] = 'Butterfly Nimbus/61035',
 			['Cherry Blossom Nimbus'] = 'Cherry Blossom Nimbus/53358',
 			['Crocus Nimbus'] = 'Crocus Nimbus/57474',
@@ -1782,7 +1784,7 @@ return {
 			['Nightmare Nimbus'] = 'Nightmare Nimbus/52195',
 			['Nimbus of Burning Steps'] = 'Nimbus of Burning Steps/40784',
 			['Nimbus of Daylight'] = 'Nimbus of Daylight/43977',
-			['Nimbus of Fire and Ice'] = 'Nimbus of Fire and Ice/54915',
+			['Nimbus of Fire and Ice'] = 'Nimbus of Fire and Ice/54915',			
 			['Nimbus of Frost'] = 'Nimbus of Frost/57381',
 			['Nimbus of Growth'] = 'Nimbus of Growth/40658',
 			['Nimbus of Holly'] = 'Nimbus of Holly/57379',
@@ -1812,7 +1814,7 @@ return {
 		},
 		['Main'] = {
 			['Slots'] = {				
-				{Name='Nimbus Items', Slots={'Arachnophobia Nimbus','Butterfly Nimbus','Cherry Blossom Nimbus','Crocus Nimbus','Crown of Fire Nimbus','Crown of Roses Nimbus','Crystalline Shield Nimbus','Fae Spirit Nimbus','Fireworks Nimbus','Fruitcake Nimbus','Nightmare Nimbus','Nimbus of Burning Steps','Nimbus of Daylight','Nimbus of Fire and Ice','Nimbus of Frost','Nimbus of Growth','Nimbus of Holly','Nimbus of Midnight','Nimbus of Rushing Water','Nimbus of the Air Queen','Nimbus of the Burning Prince','Nimbus of the Burning Pyrilen','Nimbus of the Crystal Gelidran','Nimbus of the Dazed','Nimbus of the Dead','Nimbus of the Frozen Gelidran','Nimbus of the Jester','Nimbus of the Lover','Nimbus of the Molten Pyrilen','Nimbus of the Ocean Lord','Nimbus of the Rain Keeper','Nimbus of the Riftseeker','Nimbus of the Tempest','Nimbus of the Tranquil','Nimbus of the Void','Nimbus of the Wisp','Rose Petal Nimbus','Share the Love Nimbus','Solstice Nimbus','Spinefist Nimbus',}},
+				{Name='Nimbus Items', Slots={'Arachnophobia Nimbus','Aura of the Belfry','Aura of Jack','Butterfly Nimbus','Cherry Blossom Nimbus','Crocus Nimbus','Crown of Fire Nimbus','Crown of Roses Nimbus','Crystalline Shield Nimbus','Fae Spirit Nimbus','Fireworks Nimbus','Fruitcake Nimbus','Nightmare Nimbus','Nimbus of Burning Steps','Nimbus of Daylight','Nimbus of Fire and Ice','Nimbus of Frost','Nimbus of Growth','Nimbus of Holly','Nimbus of Midnight','Nimbus of Rushing Water','Nimbus of the Air Queen','Nimbus of the Burning Prince','Nimbus of the Burning Pyrilen','Nimbus of the Crystal Gelidran','Nimbus of the Dazed','Nimbus of the Dead','Nimbus of the Frozen Gelidran','Nimbus of the Jester','Nimbus of the Lover','Nimbus of the Molten Pyrilen','Nimbus of the Ocean Lord','Nimbus of the Rain Keeper','Nimbus of the Riftseeker','Nimbus of the Tempest','Nimbus of the Tranquil','Nimbus of the Void','Nimbus of the Wisp','Rose Petal Nimbus','Share the Love Nimbus','Solstice Nimbus','Spinefist Nimbus',}},
 			},
 		},
 	},
