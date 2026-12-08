@@ -6,7 +6,8 @@ WanteD fork Maintained by Kroaking
 
 Tracker lua script for all the good stuff to have on Project Lazarus server.
 ]]
-local meta			= {version = '3.7.4(WanteD)', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
+local meta			= {version = '3.7.5(WanteD)', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
+local scriptPath	= (debug.getinfo(1, 'S').source:gsub('^@', ''))
 local mq			= require('mq')
 local ImGui			= require('ImGui')
 local bisConfig		= require('bis')
@@ -170,6 +171,111 @@ gearOrder.vecWidth = function(v)
 		if ok and type(x) == 'number' then return x end
 	end
 	return 0
+end
+
+-- Version check: compares this script's file contents against the copy posted on GitHub.
+-- Set VERSION_CHECK_URL to the raw URL of init.lua in your repo, e.g.
+-- https://raw.githubusercontent.com/<owner>/<repo>/<branch>/init.lua
+local VERSION_CHECK_URL	= 'https://raw.githubusercontent.com/TorzAway/lazbis/main/init.lua'
+local versionStatus		= nil	-- nil = not checked / check failed, true = identical to GitHub, false = differs
+
+-- Ignore line-ending and trailing-whitespace differences (e.g. git autocrlf) so only real changes count.
+local function normalizeContent(text)
+	return (text:gsub('\r\n', '\n'):gsub('\r', '\n'):gsub('%s+$', ''))
+end
+
+local function readLocalScript()
+	local candidates = {scriptPath, mq.luaDir .. '/' .. meta.name .. '/init.lua'}
+	for _,path in ipairs(candidates) do
+		local f = path and io.open(path, 'rb')
+		if f then
+			local content = f:read('*a')
+			f:close()
+			if content and content ~= '' then return content end
+		end
+	end
+	return nil
+end
+
+local function checkVersion()
+	if VERSION_CHECK_URL:find('OWNER', 1, true) then
+		if debug then printf('Version check skipped: VERSION_CHECK_URL not configured') end
+		return
+	end
+	local okReq, body, code = pcall(function()
+		local http = PackageMan.Require('luasocket', 'socket.http')
+		local https = PackageMan.Require('luasec', 'ssl.https')
+		http.TIMEOUT = 5
+		return https.request(VERSION_CHECK_URL)
+	end)
+	if not okReq or code ~= 200 or type(body) ~= 'string' or body == '' then
+		if debug then printf('Version check failed: ok=%s code=%s', tostring(okReq), tostring(code)) end
+		return
+	end
+	local localContent = readLocalScript()
+	if not localContent then
+		if debug then printf('Version check failed: could not read local script (%s)', tostring(scriptPath)) end
+		return
+	end
+	versionStatus = normalizeContent(localContent) == normalizeContent(body)
+	if debug then printf('Version check: local=%d bytes, remote=%d bytes, match=%s', #localContent, #body, tostring(versionStatus)) end
+end
+
+-- Draws the entire window title ("BIS Check (version) - Status") on a layer over the title bar.
+-- ImGui title bars can't hold colored text, so the real window title is left empty and this
+-- draws it with the window draw list instead: white until the version check has finished,
+-- then " - " in white followed by the status (see STATUS_STYLE).
+-- Must be called between ImGui.Begin and ImGui.End.
+-- STATUS_STYLE: 'black'   = status text in black for both Current and Outdated
+--               'outline' = status text in green (current) / red (outdated) with a black outline
+local STATUS_STYLE = 'outline'
+local OUTLINE_SIZE = 2	-- outline thickness in pixels (1 = thin, 2 = bold)
+local WHITE = ImVec4(1, 1, 1, 1)
+local BLACK = ImVec4(0, 0, 0, 1)
+local function drawTitleOverlay()
+	local wx, wy = ImGui.GetWindowPos()
+	if type(wx) ~= 'number' then wx, wy = wx.x, wx.y end
+
+	local padX, padY, innerX = 4, 3, 4
+	pcall(function()
+		local style = ImGui.GetStyle()
+		padX, padY, innerX = style.FramePadding.x, style.FramePadding.y, style.ItemInnerSpacing.x
+	end)
+
+	local prefix = 'BIS Check (' .. meta.version .. ')'
+	local lead = prefix .. ' - '
+	local status = versionStatus ~= nil and (versionStatus and 'Current Version' or 'Outdated Version') or nil
+	local fullText = status and (lead .. status) or prefix
+
+	-- center the whole title across the window width; recomputed every frame so it follows resizing
+	local ww = ImGui.GetWindowSize()
+	if type(ww) ~= 'number' then ww = ww.x end
+	local leftLimit = padX + ImGui.GetFontSize() + innerX	-- keep clear of the collapse arrow
+	local x = wx + math.max(leftLimit, (ww - ImGui.CalcTextSize(fullText)) / 2)
+	local y = wy + padY
+
+	local dl = ImGui.GetWindowDrawList()
+	-- the window's default clip rect excludes the title bar, so widen it while drawing
+	local pushed = pcall(dl.PushClipRectFullScreen, dl)
+	if versionStatus == nil then
+		pcall(dl.AddText, dl, ImVec2(x, y), ImGui.GetColorU32(WHITE), prefix)
+	else
+		local sx = x + ImGui.CalcTextSize(lead)
+		pcall(dl.AddText, dl, ImVec2(x, y), ImGui.GetColorU32(WHITE), lead)
+		if STATUS_STYLE == 'outline' then
+			-- green/red text with a black outline so it stays readable on the blue title bar
+			local black = ImGui.GetColorU32(BLACK)
+			for _,o in ipairs({{-1,0},{1,0},{0,-1},{0,1},{-1,-1},{1,-1},{-1,1},{1,1}}) do
+				pcall(dl.AddText, dl, ImVec2(sx + o[1] * OUTLINE_SIZE, y + o[2] * OUTLINE_SIZE), black, status)
+			end
+			local statusColor = versionStatus and ImVec4(0, 1, 0, 1) or ImVec4(1, 0, 0, 1)
+			pcall(dl.AddText, dl, ImVec2(sx, y), ImGui.GetColorU32(statusColor), status)
+		else
+			-- plain black, same for current and outdated
+			pcall(dl.AddText, dl, ImVec2(sx, y), ImGui.GetColorU32(BLACK), status)
+		end
+	end
+	if pushed then dl:PopClipRect() end
 end
 
 local function addCharacter(name, class, offline, show, msg)
@@ -1106,8 +1212,9 @@ local function bisGUI()
 	else
 		local windowFlags = WINDOW_FLAGS
 		if settings.Locked then windowFlags = bit32.bor(windowFlags, ImGuiWindowFlags.NoMove, ImGuiWindowFlags.NoResize) end
-		openGUI, shouldDrawGUI = ImGui.Begin('BIS Check ('.. meta.version ..')###BIS Check', openGUI, windowFlags)
+		openGUI, shouldDrawGUI = ImGui.Begin('###BIS Check', openGUI, windowFlags)
 	end
+	if not minimizedGUI then pcall(drawTitleOverlay) end
 	if shouldDrawGUI then
 		if minimizedGUI then
 			if ImGui.ImageButton('MinimizeLazBis', iconImg:GetTextureID(), ImVec2(30, 30)) then
@@ -1984,6 +2091,7 @@ local function init(args)
 end
 
 init({...})
+checkVersion()
 local lastPingTime = mq.gettime() + 15000
 while openGUI do
 	mq.delay(1000)
