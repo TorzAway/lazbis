@@ -173,21 +173,29 @@ gearOrder.vecWidth = function(v)
 	return 0
 end
 
--- Version check: compares this script's file contents against the copy posted on GitHub.
--- Set VERSION_CHECK_URL to the raw URL of init.lua in your repo, e.g.
--- https://raw.githubusercontent.com/<owner>/<repo>/<branch>/init.lua
-local VERSION_CHECK_URL	= 'https://raw.githubusercontent.com/TorzAway/lazbis/main/init.lua'
-local versionStatus		= nil	-- nil = not checked / check failed, true = identical to GitHub, false = differs
+-- Version check: compares each of this project's files (init.lua, bis.lua, spells.lua) against the
+-- copy posted on GitHub. If ANY file differs the status is Outdated; Current only if all match.
+-- VERSION_CHECK_BASE_URL must be the raw GitHub folder URL (ending in /) that holds the files.
+local VERSION_CHECK_BASE_URL	= 'https://raw.githubusercontent.com/TorzAway/lazbis/main/'
+local VERSION_CHECK_FILES		= {'init.lua', 'bis.lua', 'spells.lua'}
+local versionStatus		= nil	-- nil = not checked / check failed, true = all files match GitHub, false = at least one differs
+local outdatedFiles		= {}	-- names of the files that differ from GitHub
 
 -- Ignore line-ending and trailing-whitespace differences (e.g. git autocrlf) so only real changes count.
 local function normalizeContent(text)
 	return (text:gsub('\r\n', '\n'):gsub('\r', '\n'):gsub('%s+$', ''))
 end
 
-local function readLocalScript()
-	local candidates = {scriptPath, mq.luaDir .. '/' .. meta.name .. '/init.lua'}
+-- bis.lua and spells.lua live in the same folder as init.lua
+local function scriptDirectory()
+	local dir = scriptPath and scriptPath:match('^(.*[/\\])')
+	return dir or (mq.luaDir .. '/' .. meta.name .. '/')
+end
+
+local function readLocalFile(fileName)
+	local candidates = {scriptDirectory() .. fileName, mq.luaDir .. '/' .. meta.name .. '/' .. fileName}
 	for _,path in ipairs(candidates) do
-		local f = path and io.open(path, 'rb')
+		local f = io.open(path, 'rb')
 		if f then
 			local content = f:read('*a')
 			f:close()
@@ -198,27 +206,45 @@ local function readLocalScript()
 end
 
 local function checkVersion()
-	if VERSION_CHECK_URL:find('OWNER', 1, true) then
-		if debug then printf('Version check skipped: VERSION_CHECK_URL not configured') end
+	if VERSION_CHECK_BASE_URL:find('OWNER', 1, true) then
+		if debug then printf('Version check skipped: VERSION_CHECK_BASE_URL not configured') end
 		return
 	end
-	local okReq, body, code = pcall(function()
+	local okLoad, https = pcall(function()
 		local http = PackageMan.Require('luasocket', 'socket.http')
-		local https = PackageMan.Require('luasec', 'ssl.https')
+		local secure = PackageMan.Require('luasec', 'ssl.https')
 		http.TIMEOUT = 5
-		return https.request(VERSION_CHECK_URL)
+		return secure
 	end)
-	if not okReq or code ~= 200 or type(body) ~= 'string' or body == '' then
-		if debug then printf('Version check failed: ok=%s code=%s', tostring(okReq), tostring(code)) end
+	if not okLoad or not https then
+		if debug then printf('Version check failed: could not load http libraries') end
 		return
 	end
-	local localContent = readLocalScript()
-	if not localContent then
-		if debug then printf('Version check failed: could not read local script (%s)', tostring(scriptPath)) end
-		return
+
+	outdatedFiles = {}
+	local anyFailed = false
+	for _,fileName in ipairs(VERSION_CHECK_FILES) do
+		local okReq, body, code = pcall(https.request, VERSION_CHECK_BASE_URL .. fileName)
+		local localContent = readLocalFile(fileName)
+		if not okReq or code ~= 200 or type(body) ~= 'string' or body == '' or not localContent then
+			anyFailed = true
+			if debug then printf('Version check could not compare %s: ok=%s code=%s local=%s', fileName, tostring(okReq), tostring(code), tostring(localContent ~= nil)) end
+		elseif normalizeContent(localContent) ~= normalizeContent(body) then
+			table.insert(outdatedFiles, fileName)
+			if debug then printf('Version check: %s differs from GitHub (local=%d bytes, remote=%d bytes)', fileName, #localContent, #body) end
+		elseif debug then
+			printf('Version check: %s matches GitHub', fileName)
+		end
 	end
-	versionStatus = normalizeContent(localContent) == normalizeContent(body)
-	if debug then printf('Version check: local=%d bytes, remote=%d bytes, match=%s', #localContent, #body, tostring(versionStatus)) end
+
+	if #outdatedFiles > 0 then
+		versionStatus = false	-- any mismatch means outdated, even if another file could not be checked
+		printf('\ar%s is outdated\ax - differs from GitHub: %s', meta.name, table.concat(outdatedFiles, ', '))
+	elseif anyFailed then
+		versionStatus = nil		-- couldn't verify every file, so don't claim Current
+	else
+		versionStatus = true
+	end
 end
 
 -- Draws the entire window title ("BIS Check (version) - Status") on a layer over the title bar.
@@ -245,7 +271,9 @@ local function drawTitleOverlay()
 	local prefix = 'BIS Check (' .. meta.version .. ')'
 	local lead = prefix .. ' - '
 	local status = versionStatus ~= nil and (versionStatus and 'Current Version' or 'Outdated Version') or nil
-	local fullText = status and (lead .. status) or prefix
+	-- when outdated, list the mismatched files after the status, e.g. " (bis.lua, spells.lua)"
+	local fileList = (versionStatus == false and #outdatedFiles > 0) and (' (' .. table.concat(outdatedFiles, ', ') .. ')') or ''
+	local fullText = status and (lead .. status .. fileList) or prefix
 
 	-- center the whole title across the window width; recomputed every frame so it follows resizing
 	local ww = ImGui.GetWindowSize()
@@ -270,9 +298,15 @@ local function drawTitleOverlay()
 			end
 			local statusColor = versionStatus and ImVec4(0, 1, 0, 1) or ImVec4(1, 0, 0, 1)
 			pcall(dl.AddText, dl, ImVec2(sx, y), ImGui.GetColorU32(statusColor), status)
+			if fileList ~= '' then
+				pcall(dl.AddText, dl, ImVec2(sx + ImGui.CalcTextSize(status), y), ImGui.GetColorU32(WHITE), fileList)
+			end
 		else
 			-- plain black, same for current and outdated
 			pcall(dl.AddText, dl, ImVec2(sx, y), ImGui.GetColorU32(BLACK), status)
+			if fileList ~= '' then
+				pcall(dl.AddText, dl, ImVec2(sx + ImGui.CalcTextSize(status), y), ImGui.GetColorU32(WHITE), fileList)
+			end
 		end
 	end
 	if pushed then dl:PopClipRect() end
