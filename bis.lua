@@ -3588,7 +3588,6 @@ return {
 		['Bard'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['ForsakenMercy'] = 'Tome of Nife\'s Forsaken Mercy/82882',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of Echoes',
 			['Food'] = 'Hunter\'s Meat and Taters',
@@ -3599,7 +3598,6 @@ return {
 		},
 		['Berserker'] = {
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Overpowering Frenzy',
 			['Food'] = 'Hunter\'s Meat and Taters',
 			['Drink'] = 'Stalker\'s Spirit Slush',
@@ -3610,7 +3608,6 @@ return {
 		['Beastlord'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['ForsakenMercy'] = 'Tome of Nife\'s Forsaken Mercy/82882',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of Mikkily\'s Healing',
 			['Food'] = 'Hunter\'s Meat and Taters',
@@ -3623,7 +3620,6 @@ return {
 		['Cleric'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of Vie',
 			['Food'] = 'Sleek Spring Roll Sampler',
@@ -3634,7 +3630,6 @@ return {
 		},
 		['Druid'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of the Immolating Sun',
 			['Honed'] = 'Honed Manastone',
 			['Food'] = 'Sleek Spring Roll Sampler',
@@ -3647,7 +3642,6 @@ return {
 		['Enchanter'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
 			['ForsakenMercy'] = 'Tome of Nife\'s Forsaken Mercy/82882',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Tashan\'s Echo',
 			['Honed'] = 'Honed Manastone',
 			['Food'] = 'Sorcerer\'s Spice Chicken',
@@ -3658,7 +3652,6 @@ return {
 		},
 		['Magician'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Jerikor\'s Renewal',
 			['Honed'] = 'Honed Manastone',
 			['Food'] = 'Sorcerer\'s Spice Chicken',
@@ -3671,7 +3664,6 @@ return {
 		['Monk'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Dragon Fang',
 			['Food'] = 'Stampede Satay Sticks',
 			['Drink'] = 'Thundering Tamarind Tango',
@@ -3681,7 +3673,6 @@ return {
 		},
 		['Necromancer'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Dark Salve',
 			['Honed'] = 'Honed Manastone',
 			['Food'] = 'Sleek Spring Roll Sampler',
@@ -3694,7 +3685,6 @@ return {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['BellikosTear'] = 'Hardened Tear of the Bellikos',
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ForswornTear'] = 'Forsworn Tear of the Bellikos/82884',			
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of Piety',
@@ -3709,7 +3699,6 @@ return {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of Jolting Snapkicks',
 			['Food'] = 'Hunter\'s Meat and Taters',
@@ -3720,7 +3709,6 @@ return {
 		},
 		['Rogue'] = {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Assault',
 			['Food'] = 'Stampede Satay Sticks',
 			['Drink'] = 'Thundering Tamarind Tango',
@@ -3732,7 +3720,6 @@ return {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['BellikosTear'] = 'Hardened Tear of the Bellikos',
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ForswornTear'] = 'Forsworn Tear of the Bellikos/82884',
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of Agony and Hate',
@@ -3745,7 +3732,6 @@ return {
 		},
 		['Shaman'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['Honed'] = 'Honed Manastone',
 			['ImbuedRune'] = 'Imbued Rune of the Panther',
 			['Food'] = 'Sleek Spring Roll Sampler',
@@ -3758,7 +3744,6 @@ return {
 			['BellikosClaws'] = 'Splintered Bellikos Claws',
 			['BellikosTear'] = 'Hardened Tear of the Bellikos',
 			['BellikosFang'] = 'Fragmented Bellikos Fang',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ForswornTear'] = 'Forsworn Tear of the Bellikos/82884',
 			['ImbuedRune'] = 'Imbued Rune of Brutal Onslaught',
 			['Food'] = 'Sleek Spring Roll Sampler',
@@ -3770,7 +3755,6 @@ return {
 		},
 		['Wizard'] = {
 			['BellikosEye'] = 'Obsidian Bellikos Eye',
-			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',
 			['ImbuedRune'] = 'Imbued Rune of Mana Weave',
 			['Honed'] = 'Honed Manastone',
 			['Food'] = 'Sorcerer\'s Spice Chicken',
@@ -3795,6 +3779,7 @@ return {
 			['Eyes'] = '9 Eyes of the Ghost',
 			['FabledBrew'] = 'Fabled Blackout Brew',
 			['Ferocity'] = 'Hexed Umbra of Ferocity',
+			['ForswornSymbol'] = 'Forsworn Symbol of Uhl\'Zaroth/82883',			
 			['FracturedIris'] = 'Gaze of the Fractured Iris',	
 			['GuardianPetamorph'] = 'Petamorph Wand - Crystalline Guardian',	
 			['HeartAnguish'] = 'Heart of Anguish',
@@ -3816,7 +3801,7 @@ return {
 			['SpiritofSeason(Valor)'] = 'Spirit of the Season (Valor)/51935/51940',
 			['SpiritofSeason(Wisdom)'] = 'Spirit of the Season (Wisdom)/51936/51941',
 			['Suffering'] = 'Hexed Umbra of Suffering',
-			['Symbol'] = 'Symbol of Uhl\'Zaroth',
+			['Symbol'] = 'Symbol of Uhl\'Zaroth/82883',
 			['Tongue'] = '9 Realms of Transition',
 			['Wayfarer'] = 'Wayfarers Brotherhood Emblem',
 			['West Karana PortKey'] = 'Moonlit Mirror',			
