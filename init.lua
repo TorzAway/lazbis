@@ -6,7 +6,7 @@ WanteD fork Maintained by Kroaking
 
 Tracker lua script for all the good stuff to have on Project Lazarus server.
 ]]
-local meta			= {version = '3.7.5(WanteD)', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
+local meta			= {version = '3.7.5a(WanteD)', name = string.match(string.gsub(debug.getinfo(1, 'S').short_src, '\\init.lua', ''), "[^\\]+$")}
 local scriptPath	= (debug.getinfo(1, 'S').source:gsub('^@', ''))
 local mq			= require('mq')
 local ImGui			= require('ImGui')
