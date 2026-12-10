@@ -3834,12 +3834,8 @@ return {
 				{Name='Chromatic Veil', Slots={'VeiledBastion','VeiledBlade','VeiledSeal','VeiledEclipse'}},
 				{Name='VP Hardcore', Slots={'Ember (Pri)','Tempest (Pri)','Cranium (Pri/2nd)','Sigil','Satchel','HeartAnguish','HeartDread'}},
 				{Name='Mana Source', Slots={'Honed','FracturedIris','GuardianPetamorph'}},												
-				{Name='Kithicor', Slots={'BellikosClaws','BellikosFang','BellikosEye','BellikosTear','BellikosDoll'}},				
-				
-				
+				{Name='Kithicor', Slots={'BellikosClaws','BellikosFang','BellikosEye','BellikosTear','BellikosDoll'}},												
 				{Name='Chapterhouse', Slots={'ForsakenMercy','ForswornSymbol','ForswornTear',}},				
-				
-				
 				{Name='Powersource', Slots={'EOC','Radix','LuminousEssence','OtherworldlySoul'}},
 				{Name='Augs', Slots={'BIC1','BIC2','BIC3','BIC4','IntricateFigurine','Wayfarer'}},
 				{Name='Frostfell', Slots={'SpiritofSeason(Valor)','SpiritofSeason(Wisdom)','WE_Defender','WE_Healer','WE_Sorcerer','WE_Slayer'}},
