@@ -3120,6 +3120,7 @@ return {
 			['EscalatingOnslaught(HStr)'] = 'Planar Alloy of Escalating Onslaught',
 			['Dragorn(+ 10 to Wep Skills'] = 'Dragorn War Mask',
 			['VenomVial'] = 'Bottomless Venom Vial',
+			['TomeofMercy'] = 'Tome of Nife\'s Mercy/9207/82882',
 		},
 		['Berserker'] = {
 			['IdolScale'] = 'Idol of the Scale/150977',
@@ -3140,6 +3141,7 @@ return {
 			['Dragorn(+ 10 to Wep Skills'] = 'Dragorn War Mask',
 			['VenomVial'] = 'Bottomless Venom Vial',
 			['Bifold'] = 'Bifold Focus of the Evil Eye',
+			['TomeofMercy'] = 'Tome of Nife\'s Mercy/9207/82882',
 		},
 		['Cleric'] = {
 			['Manastone'] = 'Manastone',
@@ -3155,6 +3157,7 @@ return {
 			['Manastone'] = 'Manastone',
 			['SnakeFlute'] = 'Snake Charmer\'s Flute/40459',
 			['Bifold'] = 'Bifold Focus of the Evil Eye',
+			['TomeofMercy'] = 'Tome of Nife\'s Mercy/9207/82882',			
 		},
 		['Magician'] = {
 			['Manastone'] = 'Manastone',
@@ -3259,7 +3262,7 @@ return {
 				{Name='Planar', Slots={'AdeptBlows(Tiger Claw)','BruteForce(Bash)','DexterousStriking(Flying Kick)','EnchantedJewel(Shielding)','EscalatingOnslaught(HStr)','FoulPlay(Backstab)','FuriousAssault(Frenzy)','MysticalAegis(Spell Shield)','Prowess(Offense)','Striking(Kick)'}},
 				{Name='Diamond Coins', Slots={'Manastone'}},
 				{Name='Gold Coins', Slots={'DarkArachnids(Does not stack with other Dodge)','Dragorn(+ 10 to Wep Skills)','War Bear Saddle(Or any other AC Mount)','WarPirate(Does not stack with Brell)'}},
-				{Name='Celestial Crests', Slots={'Bifold','BloodDrinker','Cold Hard Heart-Lucky Beast Foot','IdolScale','Lucky Copper/Silver','Lucky Grass','Lucky Horseshoe','Mount','Oculous','VenomVial'}},
+				{Name='Celestial Crests', Slots={'Bifold','BloodDrinker','Cold Hard Heart-Lucky Beast Foot','IdolScale','Lucky Copper/Silver','Lucky Grass','Lucky Horseshoe','Mount','Oculous','TomeofMercy','VenomVial'}},
 				{Name='Player Made', Slots={'BoarWhistle','SnakeFlute',}},
 			}
 		}
